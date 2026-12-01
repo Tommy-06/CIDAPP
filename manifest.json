@@ -1,0 +1,25 @@
+{
+"name": "CIDAC // ROUTE - Navigatore Spesa",
+"short_name": "CIDAC Route",
+"description": "Calcola il percorso più rapido tra le corsie del supermercato CIDAC",
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#EDF2F4",
+"theme_color": "#D90429",
+"icons": [
+{
+"src": "image2.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any maskable"
+},
+{
+"src": "image2.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any maskable"
+}
+]
+}
