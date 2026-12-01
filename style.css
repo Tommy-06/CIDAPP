@@ -1,0 +1,99 @@
+*{
+-webkit-tap-highlight-color: transparent;
+box-sizing: border-box;
+}
+
+body {
+background-color: #EDF2F4;
+color: #2B2D42;
+user-select: none;
+}
+
+input, textarea {
+user-select: text;
+}
+
+.scroll-x-touch {
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+touch-action: pan-x;
+overscroll-behavior-x: contain;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+
+@keyframes dashFlow {
+to {
+stroke-dashoffset: -24;
+}
+}
+
+.route-line-animated {
+animation: dashFlow 0.9s linear infinite;
+}
+
+.pb-safe {
+padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* MODALITÀ SCURA (DARK MODE) BASATA SU #2B2D42 E #D90429 */
+body.dark-mode {
+background-color: #1A1B29;
+color: #EDF2F4;
+}
+
+body.dark-mode #app-shell {
+background-color: #2B2D42;
+border-color: #8D99AE;
+}
+
+body.dark-mode main,
+body.dark-mode .bg-ice {
+background-color: #2B2D42 !important;
+color: #EDF2F4;
+}
+
+body.dark-mode .bg-white {
+background-color: #353852 !important;
+color: #EDF2F4;
+}
+
+body.dark-mode .text-cobalt {
+color: #EDF2F4 !important;
+}
+
+body.dark-mode .text-slate-600,
+body.dark-mode .text-slate-500,
+body.dark-mode .text-slateMute {
+color: #8D99AE !important;
+}
+
+body.dark-mode .border-cobalt {
+border-color: #8D99AE !important;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+background-color: #1F2030 !important;
+color: #EDF2F4 !important;
+border-color: #8D99AE !important;
+}
+
+body.dark-mode #header-badge-items {
+background-color: #EDF2F4 !important;
+color: #2B2D42 !important;
+}
+
+body.dark-mode #header-badge-steps {
+background-color: #2B2D42 !important;
+color: #EDF2F4 !important;
+border: 1px solid #EDF2F4;
+}
