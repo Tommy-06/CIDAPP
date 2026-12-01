@@ -416,9 +416,27 @@
           }
         });
       }
-      if (Array.isArray(parsed.pinnedItems)) state.pinnedItems = parsed.pinnedItems;
-      if (parsed.purchaseStats && typeof parsed.purchaseStats === 'object') state.purchaseStats = parsed.purchaseStats;
-      if (Array.isArray(parsed.shoppingList)) state.shoppingList = parsed.shoppingList;
+      if (Array.isArray(parsed.pinnedItems)) {
+        state.pinnedItems = parsed.pinnedItems.map(p => p.replace(/^[xX*]\s+/, '').trim()).filter(Boolean);
+      }
+      if (parsed.purchaseStats && typeof parsed.purchaseStats === 'object') {
+        const cleanStats = {};
+        Object.keys(parsed.purchaseStats).forEach(k => {
+          const cleanKey = k.replace(/^[xX*]\s+/, '').trim();
+          if (cleanKey) {
+            const entry = parsed.purchaseStats[k];
+            entry.name = entry.name.replace(/^[xX*]\s+/, '').trim();
+            cleanStats[cleanKey] = entry;
+          }
+        });
+        state.purchaseStats = cleanStats;
+      }
+      if (Array.isArray(parsed.shoppingList)) {
+        state.shoppingList = parsed.shoppingList.map(item => ({
+          ...item,
+          name: item.name.replace(/^[xX*]\s+/, '').trim()
+        }));
+      }
     } catch (err) {
       console.warn('Errore lettura localStorage:', err);
     }
