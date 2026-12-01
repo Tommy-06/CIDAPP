@@ -3,13 +3,20 @@
 box-sizing: border-box;
 }
 
+html,
 body {
+height: 100%;
+margin: 0;
+padding: 0;
+overflow: hidden;
+overscroll-behavior: none;
 background-color: #EDF2F4;
 color: #2B2D42;
 user-select: none;
 }
 
-input, textarea {
+input,
+textarea {
 user-select: text;
 }
 
@@ -29,23 +36,15 @@ display: none;
 scrollbar-width: none;
 }
 
-@keyframes dashFlow {
-to {
-stroke-dashoffset: -24;
-}
-}
-
-.route-line-animated {
-animation: dashFlow 0.9s linear infinite;
-}
-
 .pb-safe {
 padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* MODALITÀ SCURA (DARK MODE) BASATA SU #2B2D42 E #D90429 */
+/* ===================================================================== /
+/ MODALITÀ SCURA (DARK MODE)                                            /
+/ ===================================================================== */
 body.dark-mode {
-background-color: #1A1B29;
+background-color: #1A1B26;
 color: #EDF2F4;
 }
 
@@ -61,7 +60,7 @@ color: #EDF2F4;
 }
 
 body.dark-mode .bg-white {
-background-color: #353852 !important;
+background-color: #1F2133 !important;
 color: #EDF2F4;
 }
 
@@ -82,7 +81,7 @@ border-color: #8D99AE !important;
 body.dark-mode input,
 body.dark-mode textarea,
 body.dark-mode select {
-background-color: #1F2030 !important;
+background-color: #2B2D42 !important;
 color: #EDF2F4 !important;
 border-color: #8D99AE !important;
 }
@@ -93,7 +92,12 @@ color: #2B2D42 !important;
 }
 
 body.dark-mode #header-badge-steps {
-background-color: #2B2D42 !important;
+background-color: #1F2133 !important;
 color: #EDF2F4 !important;
-border: 1px solid #EDF2F4;
+}
+
+body.dark-mode #btn-close-fullscreen,
+body.dark-mode #btn-reset-walk {
+background-color: #EDF2F4 !important;
+color: #2B2D42 !important;
 }
