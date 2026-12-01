@@ -2411,6 +2411,70 @@
     bindEvents();
     renderAll();
     startRouteAnimationLoop();
+    generatePaddedAppIcons();
+  }
+
+  // Genera automaticamente un'icona 512x512 con margine bianco del 22% attorno a image2.png
+  // così Android e iOS non tagliano mai i bordi del carrello quando installi l'app
+  function generatePaddedAppIcons() {
+    const img = new Image();
+    img.src = 'image2.png';
+    img.onload = () => {
+      try {
+        const size = 512;
+        const padding = Math.round(size * 0.22); // 22% di margine di sicurezza su tutti i lati
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Sfondo bianco pulito
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, size, size);
+
+        // Disegna image2.png centrato nell'area interna sicura
+        const avail = size - padding * 2;
+        const scale = Math.min(avail / img.width, avail / img.height);
+        const drawW = img.width * scale;
+        const drawH = img.height * scale;
+        const offsetX = (size - drawW) / 2;
+        const offsetY = (size - drawH) / 2;
+        ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+        const paddedDataUrl = canvas.toDataURL('image/png');
+
+        // Aggiorna favicon e apple-touch-icon
+        document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(link => {
+          link.href = paddedDataUrl;
+        });
+
+        // Aggiorna anche il manifest PWA in memoria con l'icona centrata
+        const dynamicManifest = {
+          name: 'CIDAC // ROUTE - Navigatore Spesa',
+          short_name: 'CIDAC Route',
+          description: 'Calcola il percorso più rapido tra le corsie del supermercato CIDAC',
+          start_url: new URL('./index.html', window.location.href).href,
+          scope: new URL('./', window.location.href).href,
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#FFFFFF',
+          theme_color: '#D90429',
+          icons: [
+            { src: paddedDataUrl, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: paddedDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(dynamicManifest)], { type: 'application/json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.querySelector('link[rel="manifest"]');
+        if (manifestLink) {
+          manifestLink.href = manifestUrl;
+        }
+      } catch (err) {
+        console.warn('Impossibile generare icona centrata:', err);
+      }
+    };
   }
 
   if (document.readyState === 'loading') {
