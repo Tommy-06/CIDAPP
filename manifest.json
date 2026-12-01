@@ -1,5 +1,5 @@
 {
-"name": "CIDAC // ROUTE - Navigatore Spesa",
+"name": "CIDAC // ROUTE",
 "short_name": "CIDAC Route",
 "description": "Calcola il percorso più rapido tra le corsie del supermercato CIDAC",
 "start_url": "./index.html",
